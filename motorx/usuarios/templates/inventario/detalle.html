@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle Inventario | MotorX Evolution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --racing-red: #dc2626; 
+            --racing-red-hover: #b91c1c;
+            --bg-light: #f1f5f9;
+            --panel-white: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .heading { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+
+        /* Navbar Clarificado */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid var(--racing-red);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: var(--text-dark) !important;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            font-style: italic;
+        }
+
+        /* Encabezado */
+        .heading-section {
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+        }
+
+        .heading-section h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+
+        /* Ficha Card Principal */
+        .detail-card {
+            background: var(--panel-white);
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .detail-header {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            color: white;
+            padding: 30px;
+            border-bottom: 4px solid var(--racing-red);
+        }
+
+        /* Badges de Estado del Stock */
+        .badge-stock {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-transform: uppercase;
+        }
+        .badge-disponible { background-color: #10b981; color: white; }
+        .badge-bajo_stock { background-color: #f59e0b; color: white; }
+        .badge-agotado { background-color: #6b7280; color: white; }
+
+        /* Estructura de Bloques de Datos */
+        .detail-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #cbd5e1;
+        }
+
+        .detail-item.highlight-stock {
+            border-left-color: var(--racing-red);
+            background: #fef2f2;
+        }
+
+        .detail-item.highlight-price {
+            border-left-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .detail-item-label {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.1rem;
+            color: #64748b;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .detail-item-value {
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.4rem;
+            color: #1f2937;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 6px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        /* Contenedores de Texto e Imagen */
+        .text-block {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #94a3b8;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .img-container {
+            background: #f8fafc;
+            border: 2px dashed #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            display: inline-block;
+        }
+
+        /* Botones de Gestión */
+        .btn-action {
+            border-radius: 10px;
+            font-family: 'Bebas Neue', cursive;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            padding: 12px 25px;
+            transition: 0.3s;
+        }
+
+        .btn-warning-custom { background-color: #f59e0b; color: white; }
+        .btn-warning-custom:hover { background-color: #d97706; color: white; transform: translateY(-2px); }
+
+        .btn-danger-custom { background-color: #ef4444; color: white; }
+        .btn-danger-custom:hover { background-color: #dc2626; color: white; transform: translateY(-2px); }
+
+        .btn-secondary-custom { background-color: #64748b; color: white; }
+        .btn-secondary-custom:hover { background-color: #475569; color: white; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'dashboard' %}">
+            <i class="bi bi-speedometer2 text-danger"></i> MOTORX <span class="text-danger">EVOLUTION</span>
+        </a>
+        <div class="ms-auto">
+            <a href="{% url 'listar_inventario' %}" class="btn btn-outline-danger btn-sm heading italic px-3">
+                <i class="bi bi-arrow-left"></i> VOLVER
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="heading-section">
+        <h1 class="italic"><i class="bi bi-eye text-danger"></i> FICHA DE INVENTARIO</h1>
+        <p class="text-muted text-uppercase small fw-bold">Detalles técnicos e informativos del artículo de almacén</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <div class="card detail-card shadow-sm">
+                
+                <div class="detail-header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <h2 class="heading mb-1 italic text-uppercase">{{ item.item }}</h2>
+                            <p class="text-white-50 small mb-0">ID de Almacén: #{{ item.id_inventario }}</p>
+                        </div>
+                        <div>
+                            <span class="badge badge-stock badge-{{ item.estado }}">
+                                <i class="bi bi-box-seam me-1"></i> {{ item.get_estado_display }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    
+                    <div class="section-title">
+                        <i class="bi bi-tag-fill text-danger me-1"></i> IDENTIFICACIÓN Y CLASIFICACIÓN
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-item-label">Código SKU</div>
+                            <div class="detail-item-value text-uppercase text-secondary">{{ item.sku|default:'-' }}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-item-label">Marca Fabricante</div>
+                            <div class="detail-item-value">{{ item.marca|default:'-' }}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-item-label">Categoría</div>
+                            <div class="detail-item-value text-uppercase small fw-bold">{{ item.get_categoria_display|default:'-' }}</div>
+                        </div>
+                    </div>
+
+                    <div class="section-title">
+                        <i class="bi bi-currency-dollar text-danger me-1"></i> VALORES Y LOGÍSTICA DE PISO
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-item-label">Precio Costo</div>
+                            <div class="detail-item-value text-muted">${{ item.precio_costo|floatformat:2 }}</div>
+                        </div>
+                        <div class="detail-item highlight-price">
+                            <div class="detail-item-label text-success">Precio Venta Público</div>
+                            <div class="detail-item-value text-success fs-5">${{ item.precio_venta|floatformat:2 }}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-item-label"><i class="bi bi-geo-alt-fill text-danger me-1"></i> Ubicación Física</div>
+                            <div class="detail-item-value text-uppercase">{{ item.ubicacion|default:'Sin asignar' }}</div>
+                        </div>
+                    </div>
+
+                    <div class="section-title">
+                        <i class="bi bi-shield-fill-check text-danger me-1"></i> CONTROL DE EXISTENCIAS
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-item {% if item.cantidad <= item.stock_minimo %}highlight-stock{% endif %}">
+                            <div class="detail-item-label">Cantidad Disponible</div>
+                            <div class="detail-item-value fs-5">{{ item.cantidad }} Uds.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-item-label">Umbral Mínimo</div>
+                            <div class="detail-item-value">{{ item.stock_minimo }} Uds.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-item-label">Último Movimiento</div>
+                            <div class="detail-item-value text-muted" style="font-size: 0.95rem;">
+                                <i class="bi bi-clock me-1"></i> {{ item.fecha_actualizacion|date:'d/m/Y H:i' }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-title">
+                        <i class="bi bi-image-fill text-danger me-1"></i> REGISTRO FOTOGRÁFICO
+                    </div>
+                    <div class="mb-3">
+                        {% if item.imagen %}
+                            <div class="img-container shadow-sm">
+                                <img src="{{ item.imagen.url }}" alt="{{ item.item }}" class="img-fluid rounded" style="max-width:280px; object-fit: cover;">
+                            </div>
+                        {% else %}
+                            <div class="text-block text-muted text-center py-4 bg-light">
+                                <i class="bi bi-camera-video-off d-block mb-1" style="font-size: 1.5rem;"></i>
+                                No se ha cargado una imagen representativa para este SKU.
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="section-title">
+                        <i class="bi bi-chat-left-text-fill text-danger me-1"></i> ESPECIFICACIONES / NOTAS
+                    </div>
+                    <div class="text-block bg-light">
+                        <p class="mb-0 italic">{{ item.notas|default:'Sin observaciones registradas.' }}</p>
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end border-top pt-4 mt-4">
+                        <a href="{% url 'listar_inventario' %}" class="btn btn-secondary-custom btn-action shadow-sm me-auto">
+                            <i class="bi bi-arrow-left"></i> VOLVER AL LOG
+                        </a>
+                        <a href="{% url 'editar_inventario' item.id_inventario %}" class="btn btn-warning-custom btn-action shadow-sm">
+                            <i class="bi bi-pencil-square me-1"></i> EDITAR ÍTEM
+                        </a>
+                        <a href="{% url 'eliminar_inventario' item.id_inventario %}" class="btn btn-danger-custom btn-action shadow-sm" onclick="return confirm('¿Dar de baja permanente a este artículo?')">
+                            <i class="bi bi-trash3-fill me-1"></i> ELIMINAR
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturar Venta | MotorX Evolution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --racing-red: #dc2626; 
+            --racing-red-hover: #b91c1c;
+            --bg-light: #f1f5f9;
+            --panel-white: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .heading { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+
+        /* Navbar Clarificado */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid var(--racing-red);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: var(--text-dark) !important;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            font-style: italic;
+        }
+
+        /* Tarjeta de Formulario Principal */
+        .form-card {
+            background: var(--panel-white);
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .form-card-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            letter-spacing: 0.5px;
+            color: var(--text-dark);
+        }
+
+        /* Resumen Técnico Superior */
+        .summary-box {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--racing-red);
+            border-radius: 8px;
+        }
+
+        .summary-box h5 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .list-group-item {
+            background: transparent;
+            color: var(--text-dark);
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        /* Divisores de Sección del Formulario */
+        .section-title {
+            font-family: 'Bebas Neue', cursive;
+            color: var(--racing-red);
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 6px;
+            margin-top: 30px;
+            margin-bottom: 18px;
+        }
+
+        /* Inputs Estilizados */
+        .form-label {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.1rem;
+            color: #475569;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .form-control, .form-select {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: var(--text-dark);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-weight: 500;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: var(--panel-white);
+            border-color: var(--racing-red);
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+        }
+
+        .form-control[readonly] {
+            background-color: #e2e8f0 !important;
+            font-weight: 700;
+        }
+
+        /* Botonera Competitiva */
+        .btn-action {
+            border-radius: 10px;
+            font-family: 'Bebas Neue', cursive;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            padding: 12px 25px;
+            transition: 0.2s;
+        }
+
+        .btn-submit {
+            background-color: var(--racing-red);
+            color: white;
+            border: none;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--racing-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.15);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'dashboard' %}">
+            <i class="bi bi-speedometer2 text-danger"></i> MOTORX <span class="text-danger">EVOLUTION</span>
+        </a>
+        <div class="ms-auto">
+            <a href="{% url 'ver_venta' venta.id_venta %}" class="btn btn-outline-danger btn-sm heading italic px-3">
+                <i class="bi bi-arrow-left"></i> VOLVER
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="card form-card shadow mx-auto" style="max-width: 760px;">
+        <div class="card-body p-4 p-md-5">
+            <h2 class="form-card-title italic mb-4">
+                <i class="bi bi-receipt text-danger me-1"></i> GENERAR FACTURA PARA VENTA #{{ venta.id_venta }}
+            </h2>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-dark border-start border-danger border-5 rounded-3 alert-dismissible fade show shadow-sm mb-4" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="mb-4 p-4 summary-box shadow-sm">
+                <h5 class="text-danger fw-bold italic mb-2"><i class="bi bi-info-circle-fill me-1"></i> RESUMEN DE VENTA BASE</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between"><span>Cliente:</span> <strong class="text-uppercase">{{ venta.cliente }}</strong></li>
+                    <li class="list-group-item d-flex justify-content-between"><span>Producto / Repuesto:</span> <strong>{{ venta.producto }}</strong></li>
+                    <li class="list-group-item d-flex justify-content-between"><span>Cantidad Despachada:</span> <strong class="badge bg-dark px-2.5 py-1.5 fs-7">{{ venta.cantidad }} u.</strong></li>
+                    <li class="list-group-item d-flex justify-content-between border-bottom-0"><span>Valor Base Original:</span> <strong class="text-danger fs-5">${{ venta.total|floatformat:0 }} COP</strong></li>
+                </ul>
+            </div>
+
+            <form method="POST" novalidate>
+                {% csrf_token %}
+
+                <div class="section-title"><i class="bi bi-credit-card-2-front me-1"></i> 1. DESCUENTOS Y FORMA DE PAGO</div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label for="metodo_pago" class="form-label">Método de pago</label>
+                        <select name="metodo_pago" id="metodo_pago" class="form-select">
+                            {% for value, label in metodos_pago %}
+                                <option value="{{ value }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="descuento" class="form-label">Descuento Comercial (%)</label>
+                        <input type="number" name="descuento" id="descuento" class="form-control" step="0.1" min="0" max="100" value="{{ venta.descuento|default:0 }}">
+                    </div>
+                </div>
+
+                <div class="section-title"><i class="bi bi-calculator me-1"></i> 2. CONTROL DE VALORES ($ COP)</div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label">Total Neto Ajustado</label>
+                        <input type="text" id="total_factura_visual" class="form-control text-dark fw-bold" readonly value="${{ venta.total|floatformat:0 }}">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="for-label form-label">Efectivo / Valor Recibido</label>
+                        <input type="number" name="valor_recibido" id="valor_recibido" class="form-control" min="0" value="{{ venta.total|floatformat:0 }}">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Cambio de Caja (Vueltas)</label>
+                        <input type="text" id="cambio_visual" class="form-control bg-light text-success fw-bold" readonly value="$0">
+                    </div>
+                </div>
+
+                <div class="section-title"><i class="bi bi-bank me-1"></i> 3. DETALLES DE TRANSACCIÓN O CRÉDITO</div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label for="numero_aprobacion" class="form-label">N° Operación / Voucher / Referencia</label>
+                        <input type="text" name="numero_aprobacion" id="numero_aprobacion" class="form-control" placeholder="Ej: Ref 492042">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="plazo_meses" class="form-label">Financiación (Meses)</label>
+                        <input type="number" name="plazo_meses" id="plazo_meses" class="form-control" min="0" value="0">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="tasa_interes" class="form-label">Interés Mensual (%)</label>
+                        <input type="number" name="tasa_interes" id="tasa_interes" class="form-control" step="0.01" min="0" value="0.00">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="amortizacion" class="form-label">Acuerdos de Pago / Notas de Crédito Extendidas</label>
+                    <textarea name="amortizacion" id="amortizacion" class="form-control" rows="2" placeholder="Especificaciones sobre cuotas diferidas o compromisos pactados..."></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label for="justificacion_descuento" class="form-label">Justificación de Descuento</label>
+                    <textarea name="justificacion_descuento" id="justificacion_descuento" class="form-control" rows="2" placeholder="Requerido legalmente si se aplica una reducción sobre el precio de lista comercial..."></textarea>
+                </div>
+
+                <div class="d-flex justify-content-between gap-3 border-top pt-4 mt-5">
+                    <a href="{% url 'ver_venta' venta.id_venta %}" class="btn btn-outline-secondary btn-action px-4">
+                        <i class="bi bi-x-circle me-1"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-submit btn-action flex-grow-1">
+                        <i class="bi bi-shield-check me-1"></i> Registrar Factura Definitiva
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const totalOriginal = Math.round(parseFloat("{{ venta.total }}")) || 0;
+
+    const descuentoInput = document.getElementById('descuento');
+    const valorRecibidoInput = document.getElementById('valor_recibido');
+    const totalVisual = document.getElementById('total_factura_visual');
+    const cambioVisual = document.getElementById('cambio_visual');
+    const metodoPagoSelect = document.getElementById('metodo_pago');
+
+    function recalcularFactura() {
+        const descuento = parseFloat(descuentoInput.value) || 0;
+        const valorRecibido = parseInt(valorRecibidoInput.value) || 0;
+
+        // Cálculo del total neto sin decimales para pesos colombianos
+        const totalConDescuento = Math.round(totalOriginal - (totalOriginal * (descuento / 100)));
+        totalVisual.value = `$${totalConDescuento.toLocaleString('es-CO')}`;
+
+        // Control de vueltas o saldos en contra
+        if (valorRecibido >= totalConDescuento) {
+            const cambio = valorRecibido - totalConDescuento;
+            cambioVisual.value = `$${cambio.toLocaleString('es-CO')}`;
+            cambioVisual.className = "form-control fw-bold bg-light text-success";
+        } else {
+            const falta = totalConDescuento - valorRecibido;
+            cambioVisual.value = `Faltan: $${falta.toLocaleString('es-CO')}`;
+            cambioVisual.className = "form-control fw-bold bg-light text-danger";
+        }
+    }
+
+    descuentoInput.addEventListener('input', recalcularFactura);
+    valorRecibidoInput.addEventListener('input', recalcularFactura);
+    metodoPagoSelect.addEventListener('change', recalcularFactura);
+
+    document.addEventListener('DOMContentLoaded', recalcularFactura);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

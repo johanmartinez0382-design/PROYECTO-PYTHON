@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario | MotorX Evolution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --racing-red: #dc2626; 
+            --racing-red-hover: #b91c1c;
+            --bg-light: #f1f5f9;
+            --panel-white: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .heading { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+
+        /* Navbar Clarificado */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid var(--racing-red);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            color: var(--text-dark) !important;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            font-style: italic;
+        }
+
+        .navbar-nav .nav-link {
+            color: #4b5563 !important;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            padding: 0.5rem 1rem !important;
+            transition: 0.2s;
+        }
+
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+            color: var(--racing-red) !important;
+        }
+
+        /* Encabezado */
+        .heading-section {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+        }
+
+        .heading-section h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+
+        /* Botonera de Acciones */
+        .btn-action {
+            border-radius: 10px;
+            font-family: 'Bebas Neue', cursive;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            padding: 10px 20px;
+            transition: 0.3s;
+        }
+
+        .btn-racing {
+            background-color: var(--racing-red);
+            color: white;
+            border: none;
+        }
+
+        .btn-racing:hover {
+            background-color: var(--racing-red-hover);
+            transform: translateY(-2px);
+            color: white;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.15);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid #cbd5e1;
+            color: #475569;
+            background: var(--panel-white);
+        }
+
+        .btn-outline-custom:hover {
+            border-color: var(--text-dark);
+            background-color: var(--text-dark);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Tarjeta de Filtros de Alto Rendimiento */
+        .filter-card {
+            background: var(--panel-white);
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.02);
+            border-left: 5px solid var(--racing-red);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .filter-card .form-label {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.1rem;
+            color: #475569;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .filter-card .form-control, .filter-card .form-select {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: var(--text-dark);
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .filter-card .form-control:focus, .filter-card .form-select:focus {
+            background-color: var(--panel-white);
+            border-color: var(--racing-red);
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+        }
+
+        /* Contenedor e Historial de Tabla */
+        .main-card {
+            background: var(--panel-white);
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+        }
+
+        .card-header-racing {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            color: white;
+            padding: 20px 25px;
+            border-bottom: 4px solid var(--racing-red);
+        }
+
+        .card-header-racing h5 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Estilos de Tabla Clarificada */
+        .table {
+            color: var(--text-dark);
+            margin-bottom: 0;
+            vertical-align: middle;
+        }
+
+        .table thead {
+            background-color: #f8fafc;
+        }
+
+        .table thead th {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            color: #475569;
+            padding: 16px 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .table tbody tr {
+            border-bottom: 1px solid #f1f5f9;
+            transition: 0.2s;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .table tbody td {
+            padding: 14px 12px;
+            font-size: 0.92rem;
+        }
+
+        /* Badges de Estado */
+        .badge-stock {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+        .badge-disponible { background-color: #d1fae5; color: #065f46; }
+        .badge-bajo_stock { background-color: #fef3c7; color: #92400e; }
+        .badge-agotado { background-color: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
+
+        /* Miniaturas de Imagen */
+        .img-thumb {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'dashboard' %}">
+            <i class="bi bi-speedometer2 text-danger"></i> MOTORX <span class="text-danger">EVOLUTION</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="{% url 'listar_usuarios' %}"><i class="bi bi-people me-1"></i> USUARIOS</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'listar_mantenimientos' %}"><i class="bi bi-tools me-1"></i> MANTENIMIENTO</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'listar_ventas' %}"><i class="bi bi-cart-check me-1"></i> VENTAS</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{% url 'listar_inventario' %}"><i class="bi bi-box-seam me-1"></i> INVENTARIO</a></li>
+                <li class="nav-item ms-md-2">
+                    <a class="btn btn-outline-danger btn-sm heading px-3 py-1 text-uppercase rounded-3" href="{% url 'logout' %}">
+                        <i class="bi bi-box-arrow-right"></i> SALIR
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    
+    <div class="heading-section">
+        <h1 class="italic"><i class="bi bi-box-seam text-danger"></i> LOGÍSTICA DE INVENTARIO</h1>
+        <p class="text-muted text-uppercase small fw-bold">Administración integral del stock de componentes, repuestos y artículos</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-dark border-start border-danger border-5 rounded-3 alert-dismissible fade show shadow-sm mb-4" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="mb-4 d-flex flex-wrap gap-2">
+        <a href="{% url 'crear_inventario' %}" class="btn btn-racing btn-action shadow-sm">
+            <i class="bi bi-plus-circle me-1"></i> NUEVO ARTÍCULO
+        </a>
+        <a href="{% url 'importar_inventario' %}" class="btn btn-outline-custom btn-action shadow-sm">
+            <i class="bi bi-file-earmark-arrow-up me-1"></i> IMPORTAR BATCH
+        </a>
+        <a href="{% url 'descargar_plantilla_inventario' %}" class="btn btn-outline-custom btn-action shadow-sm">
+            <i class="bi bi-download me-1"></i> DESCARGAR PLANTILLA
+        </a>
+    </div>
+
+    <div class="filter-card shadow-sm">
+        <h5 class="mb-3 heading italic text-danger"><i class="bi bi-funnel-fill"></i> FILTRADO DE COMPONENTES</h5>
+        <form method="GET" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">DESCRIPCIÓN / ÍTEM</label>
+                <input type="text" name="item" class="form-control" value="{{ filtro_item }}" placeholder="Ej. Filtro de aceite, Pastillas...">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">ESTADO DE DISPONIBILIDAD</label>
+                <select name="estado" class="form-select">
+                    <option value="">-- MOSTRAR TODO --</option>
+                    {% for value, label in estados %}
+                        <option value="{{ value }}" {% if filtro_estado == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-dark heading w-100 py-2 text-uppercase rounded-3 letter-spacing-1"><i class="bi bi-search me-1"></i> EJECUTAR</button>
+                <a href="{% url 'listar_inventario' %}" class="btn btn-outline-secondary rounded-3 py-2 px-3" title="Restablecer Filtros"><i class="bi bi-arrow-clockwise"></i></a>
+            </div>
+        </form>
+    </div>
+
+    <div class="card main-card shadow-sm">
+        <div class="card-header-racing d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 heading italic text-uppercase"><i class="bi bi-hdd-rack me-1"></i> Registros de Almacén</h5>
+            <span class="badge bg-danger px-3 py-2 rounded-3 heading" style="font-size: 0.95rem;">Total SKU: {{ inventario.count }}</span>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th class="text-center">ID</th>
+                        <th class="text-center">VISTA</th>
+                        <th>SKU</th>
+                        <th>DESCRIPCIÓN PRODUCTO</th>
+                        <th>CATEGORÍA</th>
+                        <th>MARCA</th>
+                        <th class="text-end">PRECIO REF.</th>
+                        <th class="text-center">STOCK</th>
+                        <th class="text-center">MÍNIMO</th>
+                        <th>MÓDULO SCANNER</th>
+                        <th class="text-center">ESTADO</th>
+                        <th class="text-center" style="min-width: 130px;">GESTIÓN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if inventario %}
+                        {% for item in inventario %}
+                        <tr>
+                            <td class="text-center fw-bold text-secondary">{{ item.id_inventario }}</td>
+                            <td class="text-center">
+                                {% if item.imagen %}
+                                    <img src="{{ item.imagen.url }}" alt="{{ item.item }}" class="img-thumb">
+                                {% else %}
+                                    <span class="text-muted"><i class="bi bi-image" style="font-size: 1.2rem;"></i></span>
+                                {% endif %}
+                            </td>
+                            <td class="fw-bold text-uppercase text-secondary">{{ item.sku|default:'-' }}</td>
+                            <td class="fw-bold text-dark">{{ item.item }}</td>
+                            <td><span class="text-uppercase small fw-bold text-muted">{{ item.get_categoria_display|default:'-' }}</span></td>
+                            <td>{{ item.marca|default:'-' }}</td>
+                            <td class="text-end fw-bold text-dark">${{ item.precio_venta|floatformat:2 }}</td>
+                            <td class="text-center fw-bold {% if item.cantidad <= item.stock_minimo %}text-danger{% endif %}">{{ item.cantidad }}</td>
+                            <td class="text-center text-muted">{{ item.stock_minimo }}</td>
+                            <td class="small text-muted"><i class="bi bi-clock me-1"></i>{{ item.fecha_actualizacion|date:'d/m/Y H:i' }}</td>
+                            <td class="text-center">
+                                <span class="badge badge-stock badge-{{ item.estado }}">
+                                    {{ item.get_estado_display }}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group shadow-sm" role="group">
+                                    <a href="{% url 'ver_inventario' item.id_inventario %}" class="btn btn-sm btn-outline-dark" title="Ver Ficha"><i class="bi bi-eye-fill"></i></a>
+                                    <a href="{% url 'editar_inventario' item.id_inventario %}" class="btn btn-sm btn-outline-warning" title="Editar Stock"><i class="bi bi-pencil-square"></i></a>
+                                    <a href="{% url 'eliminar_inventario' item.id_inventario %}" class="btn btn-sm btn-outline-danger" title="Eliminar Ítem" onclick="return confirm('¿Remover este artículo del inventario permanente?')"><i class="bi bi-trash3-fill"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="12" class="text-center text-muted py-5">
+                                <i class="bi bi-box-open d-block mb-2" style="font-size: 2rem;"></i>
+                                No hay artículos ni componentes registrados en la base de datos logística.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

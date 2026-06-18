@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta de Piloto | MotorX Evolution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --racing-red: #dc2626; 
+            --racing-red-hover: #b91c1c;
+            --bg-light: #f1f5f9;
+            --panel-white: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        .heading { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+
+        /* Navbar Premium Clarificado */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid var(--racing-red);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: var(--text-dark) !important;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            font-style: italic;
+        }
+
+        /* Tarjeta del Formulario */
+        .form-card {
+            background: var(--panel-white);
+            color: var(--text-dark);
+            border-radius: 18px;
+            border: none;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04) !important;
+            border-top: 5px solid var(--racing-red);
+        }
+
+        .form-card .form-label {
+            font-weight: bold;
+            color: var(--text-dark);
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 0.5px;
+            font-size: 1.1rem;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            color: var(--text-dark);
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: var(--panel-white);
+            border-color: var(--racing-red);
+            color: var(--text-dark);
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.15);
+        }
+
+        /* Campos complementarios */
+        .input-group-text {
+            background-color: #e5e7eb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px 0 0 10px;
+            color: var(--text-muted);
+        }
+
+        .input-group .form-control {
+            border-radius: 0 10px 10px 0;
+        }
+
+        .form-text {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        /* Botones del Formulario */
+        .btn-submit {
+            background-color: var(--racing-red);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            padding: 12px 30px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--racing-red-hover);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.2);
+        }
+
+        .btn-cancel {
+            background-color: #4b5563;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            padding: 12px 30px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background-color: #1f2937;
+            color: white;
+        }
+
+        /* Cabecera de Sección */
+        .heading-section {
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--racing-red);
+            padding-bottom: 15px;
+        }
+
+        .heading-section h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .form-section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.4rem;
+            color: #1f2937;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+            margin-top: 25px;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'dashboard' %}">
+            <i class="bi bi-speedometer2 text-danger"></i> MOTORX <span class="text-danger">EVOLUTION</span>
+        </a>
+        <div class="ms-auto">
+            <a href="{% url 'listar_usuarios' %}" class="btn btn-outline-dark btn-sm heading fw-bold px-3" style="border-radius: 8px; border-width: 2px;">
+                <i class="bi bi-arrow-left"></i> VOLVER AL LISTADO
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="heading-section text-center">
+        <h1><i class="bi bi-person-plus-fill text-danger"></i> ALTA DE PILOTO</h1>
+        <p class="text-muted text-uppercase fw-medium" style="letter-spacing: 2px; font-size: 0.9rem;">Ingreso de nuevas credenciales al sistema</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-white alert-dismissible fade show rounded-3 shadow-sm border-start border-5 border-danger p-3" role="alert">
+                <span class="fw-medium text-dark">{{ message }}</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row">
+        <div class="col-md-8 offset-md-2 col-lg-6 offset-lg-3">
+            <div class="card form-card shadow">
+                <div class="card-body p-5">
+                    <form action="{% url 'registrar_usuario' %}" method="POST" id="registroForm" novalidate>
+                        {% csrf_token %}
+
+                        <div class="form-section-title text-danger">
+                            <i class="bi bi-person-badge"></i> IDENTIDAD DEL PILOTO
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">NOMBRE(S) <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="nombre" 
+                                   placeholder="" required 
+                                   minlength="2" maxlength="25" 
+                                   pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+">
+                            <div class="form-text">Mínimo 2 letras. Solo caracteres alfabéticos.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">APELLIDOS <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="apellidos" 
+                                   placeholder="" required 
+                                   minlength="4" maxlength="30"
+                                   pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+">
+                            <div class="form-text">Mínimo 4 letras.</div>
+                        </div>
+
+                        <div class="form-section-title text-danger">
+                            <i class="bi bi-shield-lock"></i> SEGURIDAD Y ACCESO
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">EMAIL OFICIAL / USUARIO <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control" name="usuario" 
+                                       placeholder="ejemplo@motorx.com" required maxlength="50">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">CÓDIGO DE ACCESO <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-key"></i></span>
+                                <input type="password" class="form-control" id="passInput" name="contraseña" placeholder="********" required>
+                            </div>
+                            <div id="passError" class="text-danger mt-2 small fw-medium" style="display: none;">
+                                <i class="bi bi-shield-exclamation"></i> Error: Mínimo 8 caracteres requeridos
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">NIVEL DE ACCESO (ROL) <span class="text-danger">*</span></label>
+                            <select class="form-select" name="rol" required>
+                                <option value="" selected disabled>-- ASIGNAR ROL --</option>
+                                <option value="Administrador">ADMINISTRADOR</option>
+                                <option value="Mecánico">CLIENTE</option>
+                                <option value="Piloto">EMPLEADO</option>
+                            </select>
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-end pt-3">
+                            <a href="{% url 'listar_usuarios' %}" class="btn btn-cancel" 
+                               onclick="return confirm('¿Seguro que quieres abandonar el registro? Los datos no se guardarán.')">
+                                <i class="bi bi-x-circle"></i> CANCELAR
+                            </a>
+                            <button type="submit" id="btnRegistrar" class="btn btn-submit">
+                                <i class="bi bi-check-circle"></i> CONFIRMAR REGISTRO
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Validación básica de contraseña para el mensaje de error visual
+    document.getElementById('registroForm').addEventListener('submit', function(e) {
+        const pass = document.getElementById('passInput').value;
+        const errorDiv = document.getElementById('passError');
+        if (pass.length < 8) {
+            e.preventDefault();
+            errorDiv.style.display = 'block';
+        } else {
+            errorDiv.style.display = 'none';
+        }
+    });
+</script>
+</body>
+</html>

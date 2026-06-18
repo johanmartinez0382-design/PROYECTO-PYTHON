@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotorX Evolution | Panel de Control</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --racing-red: #dc2626;
+            --racing-red-hover: #b91c1c;
+            --bg-light: #f1f5f9;
+            --panel-white: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+        }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        .heading { 
+            font-family: 'Bebas Neue', cursive; 
+            letter-spacing: 1px; 
+        }
+        
+        .italic-title {
+            font-style: italic;
+        }
+
+        /* Navbar adaptada al estilo premium claro */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid var(--racing-red);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand, .nav-link {
+            color: var(--text-dark) !important;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--racing-red) !important;
+        }
+
+        /* Tarjetas de Estadísticas tipo Telemetría Blanca */
+        .stat-card {
+            border: none;
+            border-radius: 20px;
+            background: var(--panel-white);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+            transition: all 0.35s ease;
+            position: relative;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(220, 38, 38, 0.1);
+        }
+
+        .icon-box {
+            width: 55px; height: 55px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 14px;
+            background: #f3f4f6;
+        }
+
+        /* Contenedor del Gráfico adaptado al estilo claro de la página */
+        .chart-container {
+            background: var(--panel-white);
+            border-radius: 24px;
+            padding: 35px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Tarjetas de módulos del Cliente */
+        .client-card {
+            border: none;
+            border-radius: 24px;
+            background: var(--panel-white);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: 0.35s;
+        }
+
+        .client-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top mb-5">
+    <div class="container">
+        <a class="navbar-brand heading fs-2 italic-title" href="#">
+            <i class="bi bi-speedometer2 text-danger"></i> MOTORX <span class="text-danger">EVOLUTION</span>
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMain">
+            <ul class="navbar-nav mx-auto">
+                {% if request.session.usuario_rol|lower == 'administrador' %}
+                <li class="nav-item">
+                    <a class="nav-link heading fw-bold px-3" href="{% url 'listar_usuarios' %}"><i class="bi bi-person-badge me-1"></i>USUARIOS</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link heading fw-bold px-3" href="{% url 'listar_mantenimientos' %}"><i class="bi bi-tools me-1"></i>MANTENIMIENTO</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link heading fw-bold px-3" href="{% url 'listar_ventas' %}"><i class="bi bi-cart-check"></i>VENTAS</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link heading fw-bold px-3" href="{% url 'listar_inventario' %}"><i class="bi bi-box-seam"></i>INVENTARIO</a>
+                </li>
+                {% endif %}
+            </ul>
+            
+            <div class="d-flex align-items-center">
+                <div class="text-end me-3">
+                    <div class="small fw-bold text-uppercase heading text-dark" style="font-size: 0.85rem; line-height: 1;">{{ request.session.usuario_nombre }}</div>
+                    <span class="badge {% if request.session.usuario_rol|lower == 'cliente' %}bg-secondary{% else %}bg-danger{% endif %} rounded-3 mt-1" style="font-size: 0.65rem; letter-spacing: 1px; font-weight: 700;">
+                        {{ request.session.usuario_rol|upper }}
+                    </span>
+                </div>
+                <a href="{% url 'logout' %}" class="btn btn-outline-danger heading px-3 rounded-3 btn-sm fw-bold" style="letter-spacing: 1px;">SALIR</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    {% if request.session.usuario_rol|lower == 'cliente' %}
+        <div class="text-center mb-5">
+            <h1 class="heading display-3 italic-title fw-black m-0">TERMINAL DEL PILOTO</h1>
+            <p class="text-muted text-uppercase fw-bold" style="letter-spacing: 3px; font-size: 0.9rem;">Configuración de Experiencia en Pista</p>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card h-100 client-card">
+                    <div style="background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1000') center; height: 240px; background-size: cover;"></div>
+                    <div class="card-body p-4 text-center">
+                        <h2 class="heading fs-1 mb-2 italic-title">EVENTOS GRAND PRIX</h2>
+                        <p class="text-muted small mb-4">Consulta el calendario de competencias, track days y sesiones exclusivas en circuito.</p>
+                        <a href="{% url 'eventos:listar_inscripciones' %}" class="btn btn-racing w-100">VER CALENDARIO</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="heading display-5 border-start border-danger border-5 ps-3 fw-bold italic-title">TELEMETRÍA DEL SISTEMA</h2>
+                <p class="text-muted small fw-bold ms-3 text-uppercase" style="letter-spacing: 1px;">Monitoreo de Recursos de Performance</p>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="card stat-card p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small heading fw-bold" style="letter-spacing: 1px;">USUARIOS TOTALES</div>
+                            <h2 class="heading display-4 mb-0 fw-bold mt-1" style="color: var(--text-dark);">{{ total_usuarios|default:"2" }}</h2>
+                        </div>
+                        <div class="icon-box text-primary"><i class="bi bi-people fs-3"></i></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card stat-card p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small heading fw-bold" style="letter-spacing: 1px;">TOTAL MANTENIMIENTOS</div>
+                            <h2 class="heading display-4 mb-0 fw-bold mt-1" style="color: #f59e0b;">{{ total_mantenimientos|default:"1" }}</h2>
+                        </div>
+                        <div class="icon-box text-warning"><i class="bi bi-tools fs-3"></i></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card stat-card p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small heading fw-bold" style="letter-spacing: 1px;">TOTAL VENTAS</div>
+                            <h2 class="heading display-4 mb-0 fw-bold mt-1" style="color: #10b981;">{{ total_ventas|default:"1" }}</h2>
+                        </div>
+                        <div class="icon-box text-success"><i class="bi bi-cart-check fs-3"></i></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card stat-card p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small heading fw-bold" style="letter-spacing: 1px;">ITEMS INVENTARIO</div>
+                            <h2 class="heading display-4 mb-0 fw-bold mt-1" style="color: var(--racing-red);">{{ total_inventario|default:"2" }}</h2>
+                        </div>
+                        <div class="icon-box text-danger"><i class="bi bi-box-seam fs-3"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="chart-container">
+                    <h5 class="heading text-dark mb-4 fs-4"><i class="bi bi-graph-up-arrow me-2 text-danger"></i>FLUJO DE PERSONAL POR CATEGORÍA</h5>
+                    <div style="height: 380px;">
+                        <canvas id="userChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                const ctx = document.getElementById('userChart').getContext('2d');
+                
+                let roles = [];
+                let valores = [];
+
+                try {
+                    roles = JSON.parse('{{ labels_json|safe }}');
+                    valores = JSON.parse('{{ valores_json|safe }}');
+                } catch(e) {
+                    roles = ['ADMINISTRADOR', 'MECÁNICO'];
+                    valores = [1, 1];
+                }
+                
+                // Mapear colores de barras: Administrador -> Rojo Racing, Mecánico -> Azul Sport
+                const backgroundColors = roles.map(rol => {
+                    let rolLower = rol.toLowerCase();
+                    if (rolLower.includes('administrador') || rolLower.includes('admin')) {
+                        return '#dc2626'; // Rojo de la paleta de la página
+                    } else if (rolLower.includes('mecanico') || rolLower.includes('mecánico')) {
+                        return '#2563eb'; // Azul premium adaptado al fondo claro
+                    } else {
+                        return '#10b981'; // Verde esmeralda para otros roles
+                    }
+                });
+
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: roles,
+                        datasets: [{
+                            label: 'Usuarios registrados',
+                            data: valores,
+                            backgroundColor: backgroundColors,
+                            borderWidth: 0,
+                            borderRadius: 8,
+                            barPercentage: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { 
+                            legend: { display: false } 
+                        },
+                        scales: {
+                            y: { 
+                                grid: { color: '#f1f5f9' }, // Cuadrícula sutil adaptada al estilo claro
+                                ticks: { 
+                                    color: '#6b7280', // Texto mutado gris de la página
+                                    stepSize: 1,
+                                    font: { family: 'Montserrat', size: 12, fontWeight: 500 }
+                                } 
+                            },
+                            x: { 
+                                grid: { display: false }, 
+                                ticks: { 
+                                    color: '#111827', // Texto oscuro de la página
+                                    font: { family: 'Bebas Neue', size: 15, letterSpacing: 1 } 
+                                } 
+                            }
+                        }
+                    }
+                });
+            });
+        </script>
+    {% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+</html>

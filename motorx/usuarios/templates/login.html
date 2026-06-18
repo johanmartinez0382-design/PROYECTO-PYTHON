@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MotorX Evolution</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0f172a;
+        }
+
+        /* FONDO */
+        .bg-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -3;
+            animation: zoomBg 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes zoomBg {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                120deg,
+                rgba(15, 23, 42, .95) 20%,
+                rgba(15, 23, 42, .65) 50%,
+                rgba(220, 38, 38, .45) 100%
+            );
+            z-index: -2;
+        }
+
+        /* BOTON VOLVER */
+        .btn-back {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            z-index: 50;
+            text-decoration: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .15);
+            backdrop-filter: blur(10px);
+            font-size: .8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: .3s;
+        }
+
+        .btn-back:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* CONTENEDOR */
+        .login-wrapper {
+            width: 95%;
+            max-width: 1250px;
+            min-height: 700px;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            border-radius: 35px;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .1);
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, .45),
+                0 0 30px rgba(239, 68, 68, .2);
+        }
+
+        /* IZQUIERDA */
+        .left-panel {
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .top-badge {
+            width: max-content;
+            background: rgba(239, 68, 68, .15);
+            border: 1px solid rgba(239,68,68,.4);
+            color: #fca5a5;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .main-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 9rem;
+            line-height: .8;
+            color: white;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .main-title span {
+            color: #ef4444;
+        }
+
+        .main-desc {
+            margin-top: 30px;
+            max-width: 550px;
+            color: #e2e8f0;
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        /* STATS */
+        .stats {
+            margin-top: 45px;
+            display: flex;
+            gap: 45px;
+        }
+
+        .stat h2 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .stat p {
+            color: #cbd5e1;
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* DERECHA */
+        .right-panel {
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, .92),
+                rgba(255, 255, 255, .85)
+            );
+            padding: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 5rem;
+            line-height: .9;
+            color: #111827;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .login-title span {
+            color: #dc2626;
+        }
+
+        .login-sub {
+            color: #6b7280;
+            margin-bottom: 45px;
+            letter-spacing: 1px;
+        }
+
+        /* FORM */
+        .form-label {
+            font-size: .78rem;
+            font-weight: 800;
+            color: #111827;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .input-box {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .input-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1rem;
+        }
+
+        .form-control {
+            height: 68px;
+            border-radius: 18px;
+            border: none;
+            background: #f3f4f6;
+            padding-left: 58px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            background: white;
+            border: 2px solid #ef4444;
+            box-shadow: 0 0 0 5px rgba(239, 68, 68, .15);
+        }
+
+        /* BOTON LOGIN */
+        .btn-login {
+            width: 100%;
+            height: 68px;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            color: white;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            letter-spacing: 4px;
+            transition: .35s;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 35px rgba(239, 68, 68, .35);
+        }
+
+        /* LINKS */
+        .bottom-text {
+            margin-top: 35px;
+            text-align: center;
+        }
+
+        .bottom-text p {
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .bottom-text a {
+            color: #dc2626;
+            text-decoration: none;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .bottom-text a:hover {
+            color: black;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 1000px) {
+            .login-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+            .left-panel {
+                display: none;
+            }
+            .right-panel {
+                padding: 50px 30px;
+            }
+            .login-title {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://images.unsplash.com/photo-1515777315835-281b94c9589f?auto=format&fit=crop&w=1920&q=80" class="bg-image" alt="Fondo MotorX">
+    <div class="overlay"></div>
+
+    <a href="{% url 'inicio' %}" class="btn-back">
+        <i class="bi bi-arrow-left"></i> VOLVER
+    </a>
+
+    <div class="login-wrapper">
+        
+        <div class="left-panel">
+            <div class="top-badge">PERFORMANCE GARAGE</div>
+            <h1 class="main-title">MOTORX <br><span>EVOLUTION</span></h1>
+            <p class="main-desc">
+                Accede al ecosistema premium de motocicletas deportivas.
+                Gestiona pedidos, explora modelos exclusivos y entra al nuevo nivel del motociclismo moderno.
+            </p>
+
+            <div class="stats">
+                <div class="stat">
+                    <h2>15K+</h2>
+                    <p>Clientes</p>
+                </div>
+                <div class="stat">
+                    <h2>24/7</h2>
+                    <p>Soporte</p>
+                </div>
+                <div class="stat">
+                    <h2>400CC</h2>
+                    <p>Potencia</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <h2 class="login-title">LOGIN <span>RIDER</span></h2>
+            <p class="login-sub">INICIA SESIÓN PARA ENTRAR A MOTORX</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-danger rounded-4 border-0 mb-4">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label class="form-label">USUARIO</label>
+                <div class="input-box">
+                    <i class="bi bi-person-fill"></i>
+                    <input type="text" name="username" class="form-control" placeholder="Ingresa tu usuario" required>
+                </div>
+
+                <label class="form-label">CONTRASEÑA</label>
+                <div class="input-box">
+                    <i class="bi bi-shield-lock-fill"></i>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-login">ACCEDER</button>
+            </form>
+
+            <div class="bottom-text">
+                <p>¿No tienes cuenta?</p>
+                <a href="{% url 'registro' %}">CREAR PERFIL</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

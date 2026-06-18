@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Venta | MotorX Evolution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --racing-red: #dc2626; 
+            --racing-red-hover: #b91c1c;
+            --bg-light: #f1f5f9;
+            --panel-white: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .heading { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+
+        /* Navbar Clarificado */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid var(--racing-red);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: var(--text-dark) !important;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            font-style: italic;
+        }
+
+        /* Encabezado */
+        .heading-section {
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+        }
+
+        .heading-section h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+
+        /* Bloque de Formulario Centralizado */
+        .form-card {
+            background: var(--panel-white);
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        /* Inputs y Selects */
+        .form-label {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.1rem;
+            color: #475569;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .form-control, .form-select {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: var(--text-dark);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-weight: 500;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: var(--panel-white);
+            border-color: var(--racing-red);
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+        }
+
+        .form-control[readonly] {
+            background-color: #e2e8f0 !important;
+            color: #334155;
+            font-weight: 700;
+        }
+
+        /* Paneles Informativos de Stock / Precios */
+        .meta-info-box {
+            background-color: #f8fafc;
+            border-left: 3px solid #64748b;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+
+        /* Botonera de Envío */
+        .btn-action {
+            border-radius: 10px;
+            font-family: 'Bebas Neue', cursive;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            padding: 12px 25px;
+            transition: 0.2s;
+        }
+
+        .btn-submit {
+            background-color: var(--racing-red);
+            color: white;
+            border: none;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--racing-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.15);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'dashboard' %}">
+            <i class="bi bi-speedometer2 text-danger"></i> MOTORX <span class="text-danger">EVOLUTION</span>
+        </a>
+        <div class="ms-auto">
+            <a href="{% url 'listar_ventas' %}" class="btn btn-outline-danger btn-sm heading italic px-3">
+                <i class="bi bi-arrow-left"></i> VOLVER
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="heading-section">
+        <h1 class="italic"><i class="bi bi-plus-circle text-danger"></i> NUEVA OPERACIÓN COMERCIAL</h1>
+        <p class="text-muted text-uppercase small fw-bold">Apertura de órdenes de salida, cotizaciones y flujos de almacén</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-dark border-start border-danger border-5 rounded-3 alert-dismissible fade show shadow-sm mb-4" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <div class="card form-card shadow">
+                <div class="card-body p-4 p-md-5">
+                    
+                    <form method="POST" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Cliente / Comprador <span class="text-danger">*</span></label>
+                            <input list="clientes" name="cliente" class="form-control" placeholder="Escribe para buscar..." required value="{{ form_data.cliente }}">
+                            <datalist id="clientes">
+                                {% for cliente in clientes %}
+                                    <option value="{{ cliente.username }}"></option>
+                                {% endfor %}
+                            </datalist>
+                            <div class="form-text mt-2">
+                                <i class="bi bi-info-circle"></i> Localiza por nombre de usuario. ¿No existe? <a href="{% url 'mostrar_registro_usuario' %}" class="text-danger fw-bold text-decoration-none">Registrar Cliente Nuevo</a>.
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Producto / Componente Surtido <span class="text-danger">*</span></label>
+                            <select id="item_select" name="item_id" class="form-select" required>
+                                <option value="">-- SELECCIONE UN ARTÍCULO DEL INVENTARIO --</option>
+                                {% for item in inventarios %}
+                                    <option value="{{ item.id_inventario }}" data-precio="{{ item.precio_venta }}" data-stock="{{ item.cantidad }}" {% if form_data.item_id == item.id_inventario|stringformat:"s" %}selected{% endif %}>
+                                        {{ item.item }} {% if item.sku %}(SKU: {{ item.sku }}){% endif %} — [{{ item.cantidad }} U. Disponibles]
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            
+                            <div class="meta-info-box mt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <span><i class="bi bi-boxes text-muted me-1"></i> Stock Real en Almacén: <strong id="stock_value" class="text-dark">-</strong></span>
+                                <span><i class="bi bi-tags text-muted me-1"></i> Precio de Lista Sugerido: <strong class="text-danger">$<span id="price_value">0</span> COP</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Cantidad a Despachar <span class="text-danger">*</span></label>
+                                <input id="cantidad_input" type="number" name="cantidad" class="form-control" value="{{ form_data.cantidad|default:1 }}" min="1" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Descuento Especial (%)</label>
+                                <input id="descuento_input" type="number" name="descuento" class="form-control" value="{{ form_data.descuento|default:0 }}" min="0" max="100" step="0.1">
+                                <div id="discountAlert" class="text-danger small mt-1.5 fw-semibold d-none">
+                                    <i class="bi bi-exclamation-triangle-fill"></i> Las rebajas superiores al 30% requieren aprobación de gerencia.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row g-3 mb-4 bg-light p-3 rounded-3 border">
+                            <div class="col-md-4">
+                                <label class="form-label text-muted">Precio Unitario ($)</label>
+                                <input id="precio_unitario_input" type="number" name="precio_unitario" class="form-control" value="{{ form_data.precio_unitario|default:0 }}" min="0" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted">Subtotal Neto ($)</label>
+                                <input id="subtotal_input" type="number" class="form-control" value="0" readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted">Gravamen IVA (19%)</label>
+                                <input id="iva_input" type="number" class="form-control" value="0" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label text-danger">TOTAL LIQUIDADO ($ COP)</label>
+                                <input id="total_input" type="number" name="total" class="form-control bg-dark text-white fw-bold fs-5" style="border: none;" value="0" readonly required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Días de Validez de la Oferta</label>
+                                <input type="number" name="validez" class="form-control" value="{{ form_data.validez|default:default_validez }}" min="1">
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Fecha de Registro</label>
+                                <input type="date" id="fecha_input" name="fecha" class="form-control" value="{{ form_data.fecha }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Estado Inicial de Operación</label>
+                                <select name="estado" class="form-select">
+                                    {% for value, label in estados %}
+                                        <option value="{{ value }}" {% if form_data.estado == value %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Observaciones y Condiciones del Trato</label>
+                            <textarea name="observaciones" class="form-control" rows="3" placeholder="Detalles de entrega, garantías pactadas o estado de la negociación...">{{ form_data.observaciones }}</textarea>
+                        </div>
+
+                        <div class="d-flex gap-3 justify-content-between border-top pt-4 mt-5">
+                            <a href="{% url 'listar_ventas' %}" class="btn btn-outline-secondary btn-action px-4">
+                                <i class="bi bi-x-circle me-1"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-submit btn-action flex-grow-1">
+                                <i class="bi bi-check-circle me-1"></i> Generar Cotización / Registro
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const itemSelect = document.getElementById('item_select');
+    const stockValue = document.getElementById('stock_value');
+    const priceValue = document.getElementById('price_value');
+    const cantidadInput = document.getElementById('cantidad_input');
+    const descuentoInput = document.getElementById('descuento_input');
+    const precioInput = document.getElementById('precio_unitario_input');
+    const subtotalInput = document.getElementById('subtotal_input');
+    const ivaInput = document.getElementById('iva_input');
+    const totalInput = document.getElementById('total_input');
+    const discountAlert = document.getElementById('discountAlert');
+    const fechaInput = document.getElementById('fecha_input');
+
+    function configurarRestriccionFecha() {
+        if (fechaInput) {
+            const hoy = new Date();
+            const yyyy = hoy.getFullYear();
+            let mm = hoy.getMonth() + 1; 
+            let dd = hoy.getDate();
+
+            if (mm < 10) mm = '0' + mm;
+            if (dd < 10) dd = '0' + dd;
+
+            const fechaHoyFormateada = `${yyyy}-${mm}-${dd}`;
+            
+            fechaInput.min = fechaHoyFormateada;
+            
+            if (!fechaInput.value) {
+                fechaInput.value = fechaHoyFormateada;
+            }
+
+            fechaInput.addEventListener('change', function() {
+                const fechaSeleccionada = this.value;
+                if (fechaSeleccionada && fechaSeleccionada < fechaHoyFormateada) {
+                    alert("¡Atención! No puedes seleccionar una fecha del pasado.");
+                    this.value = fechaHoyFormateada;
+                }
+            });
+        }
+    }
+
+    function actualizarTotales() {
+        const cantidad = parseInt(cantidadInput.value) || 0;
+        const precio = parseInt(precioInput.value) || 0;
+        const descuento = parseFloat(descuentoInput.value) || 0;
+        
+        const selected = itemSelect.selectedOptions[0];
+        const stock = selected && selected.dataset.stock ? parseInt(selected.dataset.stock) : 0;
+
+        if (descuento > 30) {
+            discountAlert.classList.remove('d-none');
+        } else {
+            discountAlert.classList.add('d-none');
+        }
+
+        if (cantidad > stock && stock > 0) {
+            cantidadInput.setCustomValidity('La cantidad no puede superar el stock disponible.');
+        } else {
+            cantidadInput.setCustomValidity('');
+        }
+
+        const subtotal = cantidad > 0 ? Math.round(cantidad * precio * (1 - descuento / 100)) : 0;
+        const iva = Math.round(subtotal * 0.19);
+        const total = subtotal + iva;
+
+        subtotalInput.value = subtotal;
+        ivaInput.value = iva;
+        totalInput.value = total;
+    }
+
+    function actualizarProducto() {
+        const selected = itemSelect.selectedOptions[0];
+        if (!selected || !selected.value) {
+            stockValue.textContent = '-';
+            precioInput.value = '0';
+            priceValue.textContent = '0';
+            subtotalInput.value = '0';
+            ivaInput.value = '0';
+            totalInput.value = '0';
+            return;
+        }
+        
+        const precioBase = Math.round(parseFloat(selected.dataset.precio)) || 0;
+        stockValue.textContent = selected.dataset.stock || '0';
+        precioInput.value = precioBase;
+        priceValue.textContent = precioBase.toLocaleString('es-CO');
+        
+        actualizarTotales();
+    }
+
+    itemSelect?.addEventListener('change', actualizarProducto);
+    cantidadInput?.addEventListener('input', actualizarTotales);
+    descuentoInput?.addEventListener('input', actualizarTotales);
+    precioInput?.addEventListener('input', actualizarTotales);
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        configurarRestriccionFecha();
+        actualizarProducto();
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

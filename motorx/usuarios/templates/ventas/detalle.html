@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Venta | MotorX Evolution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --racing-red: #dc2626; 
+            --racing-red-hover: #b91c1c;
+            --bg-light: #f1f5f9;
+            --panel-white: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .heading { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+
+        /* Navbar Clarificado */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid var(--racing-red);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: var(--text-dark) !important;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            font-style: italic;
+        }
+
+        /* Encabezado */
+        .heading-section {
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+        }
+
+        .heading-section h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+
+        /* Ficha de Detalle */
+        .detail-card {
+            background: var(--panel-white);
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .card-header-racing {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            color: white;
+            padding: 22px 30px;
+            border-bottom: 4px solid var(--racing-red);
+        }
+
+        .card-header-racing h5 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Estructuración de Datos Internos */
+        .data-label {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.1rem;
+            color: #475569;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .data-value {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .section-divider {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.2rem;
+            color: #1f2937;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 4px;
+            margin-top: 25px;
+            margin-bottom: 20px;
+        }
+
+        /* Caja de observaciones */
+        .notes-box {
+            background-color: #f8fafc;
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid #94a3b8;
+            font-weight: 500;
+        }
+
+        /* Botonera de Acción Rediseñada */
+        .btn-action {
+            border-radius: 10px;
+            font-family: 'Bebas Neue', cursive;
+            text-transform: uppercase;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            padding: 10px 20px;
+            transition: 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'dashboard' %}">
+            <i class="bi bi-speedometer2 text-danger"></i> MOTORX <span class="text-danger">EVOLUTION</span>
+        </a>
+        <div class="ms-auto">
+            <a href="{% url 'listar_ventas' %}" class="btn btn-outline-danger btn-sm heading italic px-3">
+                <i class="bi bi-arrow-left"></i> VOLVER
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="heading-section">
+        <h1 class="italic"><i class="bi bi-receipt-cutoff text-danger"></i> RESUMEN OPERATIVO</h1>
+        <p class="text-muted text-uppercase small fw-bold">Auditoría detallada e información integral de la venta realizada</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <div class="card detail-card shadow-sm">
+                
+                <div class="card-header-racing d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h5 class="mb-0 text-uppercase"><i class="bi bi-hash me-1"></i> VENTA ID: {{ venta.id_venta }}</h5>
+                    <div>
+                        {% if venta.estado == 'pagada' %}
+                            <span class="badge bg-success border border-success px-3 py-2 text-uppercase heading" style="font-size: 0.9rem;">
+                                <i class="bi bi-check-circle-fill me-1"></i> {{ venta.get_estado_display }}
+                            </span>
+                        {% elif venta.estado == 'pendiente' %}
+                            <span class="badge bg-warning text-dark border border-warning px-3 py-2 text-uppercase heading" style="font-size: 0.9rem;">
+                                <i class="bi bi-clock-history me-1"></i> {{ venta.get_estado_display }}
+                            </span>
+                        {% else %}
+                            <span class="badge bg-secondary border border-secondary px-3 py-2 text-uppercase heading" style="font-size: 0.9rem;">
+                                {{ venta.get_estado_display }}
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    
+                    <div class="section-divider text-danger"><i class="bi bi-person-lines-fill me-1"></i> Involucrados en la Transacción</div>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="data-label">Cliente / Comprador</div>
+                            <div class="data-value text-uppercase"><i class="bi bi-person me-1 text-muted"></i> {{ venta.cliente }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="data-label">Articulo / Repuesto Surtido</div>
+                            <div class="data-value"><i class="bi bi-box-seam me-1 text-muted"></i> {{ venta.producto }}</div>
+                        </div>
+                    </div>
+
+                    <div class="section-divider text-danger"><i class="bi bi-cash-stack me-1"></i> Detalles de Despacho y Montos</div>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="data-label">Cantidad Unidades</div>
+                            <div class="data-value bg-light p-2 rounded text-center fw-bold fs-5">{{ venta.cantidad }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="data-label">Total Liquidado</div>
+                            <div class="data-value text-danger fs-4 fw-bold mt-1">${{ venta.total|floatformat:2 }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="data-label">Fecha de Registro</div>
+                            <div class="data-value"><i class="bi bi-calendar3 me-1 text-muted"></i> {{ venta.fecha|date:'d/m/Y' }}</div>
+                        </div>
+                    </div>
+
+                    <div class="section-divider text-danger"><i class="bi bi-chat-left-text me-1"></i> Anotaciones del Asesor Técnico</div>
+                    <div class="mb-5">
+                        <div class="notes-box text-muted">
+                            {{ venta.observaciones|default:'No se ingresaron especificaciones u observaciones adicionales para esta transacción.' }}
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-end gap-2 border-top pt-4">
+                        {% if venta.estado != 'pagada' %}
+                            <a href="{% url 'facturar_venta' venta.id_venta %}" class="btn btn-success btn-action me-auto">
+                                <i class="bi bi-receipt me-1"></i> Emitir Factura
+                            </a>
+                        {% elif venta.factura %}
+                            <a href="{% url 'ver_factura' venta.factura.id_factura %}" class="btn btn-dark btn-action me-auto">
+                                <i class="bi bi-file-earmark-text me-1"></i> Ver Comprobante Fiscal
+                            </a>
+                        {% endif %}
+                        
+                        <a href="{% url 'editar_venta' venta.id_venta %}" class="btn btn-outline-secondary btn-action">
+                            <i class="bi bi-pencil me-1"></i> Modificar
+                        </a>
+                        <a href="{% url 'eliminar_venta' venta.id_venta %}" class="btn btn-danger btn-action">
+                            <i class="bi bi-trash me-1"></i> Eliminar Log
+                        </a>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

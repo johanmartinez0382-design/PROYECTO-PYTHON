@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas | MotorX Evolution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --racing-red: #dc2626; 
+            --racing-red-hover: #b91c1c;
+            --bg-light: #f1f5f9;
+            --panel-white: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .heading { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+
+        /* Navbar Clarificado */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid var(--racing-red);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            color: var(--text-dark) !important;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            font-style: italic;
+        }
+
+        .navbar-nav .nav-link {
+            color: #475569 !important;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 12px !important;
+            transition: 0.2s;
+        }
+
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+            color: var(--racing-red) !important;
+        }
+
+        /* Encabezado */
+        .heading-section {
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+        }
+
+        .heading-section h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+
+        /* Bloque de Filtros */
+        .filter-card {
+            background: var(--panel-white);
+            border: none;
+            border-left: 5px solid var(--racing-red);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            padding: 24px;
+            margin-bottom: 25px;
+        }
+
+        /* Controles de Formulario */
+        .form-label {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.1rem;
+            color: #475569;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .form-control, .form-select {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: var(--text-dark);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-weight: 500;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: var(--panel-white);
+            border-color: var(--racing-red);
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+        }
+
+        /* Tarjeta de Listado Principal */
+        .main-card {
+            background: var(--panel-white);
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .card-header-racing {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            color: white;
+            padding: 20px 30px;
+            border-bottom: 4px solid var(--racing-red);
+        }
+
+        .card-header-racing h5 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Estilos de Tabla */
+        .table {
+            color: var(--text-dark);
+        }
+
+        .table thead th {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            background-color: #f8fafc !important;
+            color: #475569;
+            border-bottom: 2px solid #e2e8f0;
+            padding: 15px 12px;
+        }
+
+        .table tbody td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        /* Botonera Competitiva */
+        .btn-racing {
+            border-radius: 10px;
+            font-family: 'Bebas Neue', cursive;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            padding: 12px 25px;
+            background-color: var(--racing-red);
+            color: white;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-racing:hover {
+            background-color: var(--racing-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.15);
+            color: white;
+        }
+
+        .btn-action-panel {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            border-radius: 6px;
+            padding: 6px 12px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'dashboard' %}">
+            <i class="bi bi-speedometer2 text-danger"></i> MOTORX <span class="text-danger">EVOLUTION</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="{% url 'listar_usuarios' %}"><i class="bi bi-people"></i> USUARIOS</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'listar_mantenimientos' %}"><i class="bi bi-tools"></i> MANTENIMIENTO</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{% url 'listar_ventas' %}"><i class="bi bi-cart-check"></i> VENTAS</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'listar_inventario' %}"><i class="bi bi-box-seam"></i> INVENTARIO</a></li>
+                <li class="nav-item ms-lg-2">
+                    <a class="btn btn-outline-danger btn-sm heading px-3 text-uppercase" href="{% url 'logout' %}">
+                        <i class="bi bi-box-arrow-right"></i> SALIR
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="heading-section">
+        <h1 class="italic"><i class="bi bi-cart-check text-danger"></i> CONTROL DE VENTAS</h1>
+        <p class="text-muted text-uppercase small fw-bold">Monitorea los flujos de caja, salidas de almacén y facturación</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-dark border-start border-danger border-5 rounded-3 alert-dismissible fade show shadow-sm mb-4" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="mb-4">
+        <a href="{% url 'crear_venta' %}" class="btn btn-racing btn-action shadow-sm">
+            <i class="bi bi-plus-circle me-1"></i> NUEVA VENTA
+        </a>
+    </div>
+
+    <div class="filter-card shadow-sm">
+        <h5 class="mb-3 heading text-dark italic"><i class="bi bi-funnel me-1 text-danger"></i> FILTRAR HISTORIAL</h5>
+        <form method="GET" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Cliente</label>
+                <input type="text" name="cliente" class="form-control" value="{{ filtro_cliente }}" placeholder="Buscar por comprador...">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Estado del Flujo</label>
+                <select name="estado" class="form-select">
+                    <option value="">-- MOSTRAR TODOS --</option>
+                    {% for value, label in estados %}
+                        <option value="{{ value }}" {% if filtro_estado == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-dark flex-grow-1 text-uppercase heading" style="border-radius: 10px; height: 45px; letter-spacing: 0.5px;">
+                    <i class="bi bi-search me-1"></i> Filtrar Log
+                </button>
+                <a href="{% url 'listar_ventas' %}" class="btn btn-outline-secondary d-flex align-items-center justify-content-center px-3 shadow-sm" style="border-radius: 10px; height: 45px;">
+                    <i class="bi bi-arrow-clockwise"></i>
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div class="card main-card shadow-sm">
+        <div class="card-header-racing d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 text-uppercase"><i class="bi bi-journal-text me-2"></i> Operaciones Realizadas</h5>
+            <span class="badge bg-danger rounded-pill px-3 py-2 fw-bold heading">{{ ventas.count }} REGISTROS</span>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th width="70">ID</th>
+                        <th>Cliente</th>
+                        <th>Producto / Repuesto</th>
+                        <th width="90">Cant.</th>
+                        <th>Monto Total</th>
+                        <th>Fecha Operación</th>
+                        <th>Estado</th>
+                        <th class="text-end" width="220">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if ventas %}
+                        {% for venta in ventas %}
+                        <tr>
+                            <td class="text-muted fw-bold">#{{ venta.id_venta }}</td>
+                            <td class="fw-semibold">{{ venta.cliente }}</td>
+                            <td>{{ venta.producto }}</td>
+                            <td class="text-center fw-bold bg-light rounded">{{ venta.cantidad }}</td>
+                            <td class="fw-bold text-danger">${{ venta.total|floatformat:2 }}</td>
+                            <td class="text-muted">{{ venta.fecha|date:'d/m/Y' }}</td>
+                            <td>
+                                {% if venta.estado == 'pagada' %}
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 text-uppercase small">
+                                        <i class="bi bi-check-circle-fill me-1"></i> {{ venta.get_estado_display }}
+                                    </span>
+                                {% elif venta.estado == 'pendiente' %}
+                                    <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2 py-1 text-uppercase small">
+                                        <i class="bi bi-clock-history me-1"></i> {{ venta.get_estado_display }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1 text-uppercase small">
+                                        {{ venta.get_estado_display }}
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <a href="{% url 'ver_venta' venta.id_venta %}" class="btn btn-sm btn-outline-dark btn-action-panel" title="Ver Detalle">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{% url 'editar_venta' venta.id_venta %}" class="btn btn-sm btn-outline-secondary btn-action-panel" title="Editar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    {% if venta.estado != 'pagada' %}
+                                        <a href="{% url 'facturar_venta' venta.id_venta %}" class="btn btn-sm btn-outline-success btn-action-panel" title="Generar Factura">
+                                            <i class="bi bi-receipt"></i>
+                                        </a>
+                                    {% endif %}
+                                    <a href="{% url 'eliminar_venta' venta.id_venta %}" class="btn btn-sm btn-outline-danger btn-action-panel" title="Eliminar Transacción">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-5">
+                                <i class="bi bi-folder-x d-block mb-2" style="font-size: 2.2rem;"></i>
+                                No se encontraron transacciones en la base de datos bajo los filtros aplicados.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

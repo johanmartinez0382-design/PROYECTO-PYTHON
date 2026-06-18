@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar Mantenimiento | MotorX Evolution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --racing-red: #e11d48; 
+            --dark-carbon: #0a0a0a;
+            --oil-gray: #1f2937;
+        }
+
+        body {
+            background-color: #0f172a;
+            background-image: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .heading { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+
+        .modal-card {
+            background: white;
+            color: var(--dark-carbon);
+            border-radius: 0;
+            border: none;
+            border-top: 5px solid var(--racing-red);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 500px;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #dc2626 0%, var(--dark-carbon) 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 0;
+        }
+
+        .modal-header .heading {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+        }
+
+        .modal-body {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .icon-warning {
+            font-size: 4rem;
+            color: #dc2626;
+            margin-bottom: 20px;
+        }
+
+        .confirmation-text {
+            font-size: 1.1rem;
+            color: var(--dark-carbon);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .details-box {
+            background: #f9fafb;
+            border-left: 4px solid var(--racing-red);
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .details-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .details-item:last-child {
+            border-bottom: none;
+        }
+
+        .details-label {
+            font-weight: bold;
+            color: var(--oil-gray);
+            font-family: 'Bebas Neue', cursive;
+        }
+
+        .details-value {
+            color: var(--dark-carbon);
+        }
+
+        .btn-action {
+            border-radius: 0;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            padding: 12px 30px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-delete {
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            flex: 1;
+        }
+
+        .btn-delete:hover {
+            background-color: #b91c1c;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            background-color: #6b7280;
+            color: white;
+            border: none;
+            flex: 1;
+        }
+
+        .btn-cancel:hover {
+            background-color: #4b5563;
+            color: white;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="modal-card">
+    <!-- Header -->
+    <div class="modal-header">
+        <h2 class="heading">
+            <i class="bi bi-exclamation-triangle"></i> ELIMINAR MANTENIMIENTO
+        </h2>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+        <div class="icon-warning">
+            <i class="bi bi-trash"></i>
+        </div>
+
+        <p class="confirmation-text">
+            <strong>¿Estás seguro de que deseas eliminar este registro?</strong>
+        </p>
+        <p class="confirmation-text text-muted">
+            Esta acción no se puede deshacer. Se eliminará permanentemente del sistema.
+        </p>
+
+        <!-- Detalles del Mantenimiento -->
+        <div class="details-box">
+            <div class="details-item">
+                <span class="details-label">Registro ID:</span>
+                <span class="details-value">#{{ mantenimiento.id_mantenimiento }}</span>
+            </div>
+            <div class="details-item">
+                <span class="details-label">Tipo:</span>
+                <span class="details-value">{{ mantenimiento.get_tipo_mantenimiento_display }}</span>
+            </div>
+            <div class="details-item">
+                <span class="details-label">Estado:</span>
+                <span class="details-value">{{ mantenimiento.get_estado_display }}</span>
+            </div>
+            <div class="details-item">
+                <span class="details-label">Responsable:</span>
+                <span class="details-value">{{ mantenimiento.responsable }}</span>
+            </div>
+            <div class="details-item">
+                <span class="details-label">Fecha Inicio:</span>
+                <span class="details-value">{{ mantenimiento.fecha_inicio|date:"d/m/Y" }}</span>
+            </div>
+            <div class="details-item">
+                <span class="details-label">Costo:</span>
+                <span class="details-value">${{ mantenimiento.costo|floatformat:2 }}</span>
+            </div>
+        </div>
+
+        <!-- Botones -->
+        <form method="POST" class="w-100">
+            {% csrf_token %}
+            <div class="button-group">
+                <a href="{% url 'listar_mantenimientos' %}" class="btn btn-cancel btn-action">
+                    <i class="bi bi-x-circle"></i> CANCELAR
+                </a>
+                <button type="submit" class="btn btn-delete btn-action">
+                    <i class="bi bi-check-circle"></i> ELIMINAR
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

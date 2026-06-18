@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Venta | MotorX Evolution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --racing-red: #e11d48; --dark-carbon: #0a0a0a; }
+        body { background-color: #0f172a; background-image: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%); color: white; font-family: 'Montserrat', sans-serif; min-height: 100vh; }
+        .heading { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+        .navbar { background-color: var(--dark-carbon) !important; border-bottom: 3px solid var(--racing-red); }
+        .navbar-brand { font-family: 'Bebas Neue', cursive; font-size: 1.8rem; font-style: italic; }
+        .form-card { background: white; color: var(--dark-carbon); border: none; border-top: 5px solid var(--racing-red); }
+        .form-label { font-weight: bold; }
+        .btn-submit { background-color: var(--racing-red); color: white; border: none; border-radius: 0; }
+        .btn-cancel { background-color: #6b7280; color: white; border: none; border-radius: 0; }
+        .container { margin-top: 40px; margin-bottom: 40px; }
+        .heading-section { border-bottom: 3px solid var(--racing-red); padding-bottom: 15px; margin-bottom: 30px; }
+        .alert { border-left: 5px solid var(--racing-red); }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 text-danger"></i> MOTORX <span class="text-danger">EVOLUTION</span></a>
+        <div class="ms-auto"><a href="{% url 'listar_ventas' %}" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> VOLVER</a></div>
+    </div>
+</nav>
+<div class="container">
+    <div class="heading-section"><h1><i class="bi bi-pencil-square"></i> EDITAR VENTA</h1><p class="text-muted">Actualiza los datos de la venta.</p></div>
+    {% if messages %}{% for message in messages %}<div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}{% endif %}
+    <div class="row"><div class="col-md-8 offset-md-2"><div class="card form-card shadow"><div class="card-body p-5">
+        <form method="POST">{% csrf_token %}
+            <div class="mb-3"><label class="form-label">CLIENTE <span class="text-danger">*</span></label><input list="clientes" name="cliente" class="form-control" required value="{{ form_data.cliente }}"><datalist id="clientes">{% for cliente in clientes %}<option value="{{ cliente.username }}"></option>{% endfor %}</datalist></div>
+            <div class="mb-3"><label class="form-label">PRODUCTO <span class="text-danger">*</span></label><select id="item_select" name="item_id" class="form-select" required><option value="">Seleccione un producto</option>{% for item in inventarios %}<option value="{{ item.id_inventario }}" data-precio="{{ item.precio_venta }}" data-stock="{{ item.cantidad }}" {% if form_data.item_id == item.id_inventario|stringformat:"s" %}selected{% endif %}>{{ item.item }} {% if item.sku %}({{ item.sku }}){% endif %} - {{ item.cantidad }} disponibles</option>{% endfor %}</select><div class="mt-2"><span class="text-muted">Stock disponible: <strong id="stock_value">-</strong></span><br><span class="text-muted">Precio unitario: $<strong id="price_value">0</strong> COP</span></div></div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3"><label class="form-label">CANTIDAD <span class="text-danger">*</span></label><input id="cantidad_input" type="number" name="cantidad" class="form-control" value="{{ form_data.cantidad }}" min="1" required></div>
+                <div class="col-md-6 mb-3"><label class="form-label">DESCUENTO (%)</label><input id="descuento_input" type="number" name="descuento" class="form-control" value="{{ form_data.descuento|default:0 }}" min="0" max="100" step="0.1"></div>
+            </div>
+            
+            <div class="row"><div class="col-md-4 mb-3"><label class="form-label">PRECIO UNITARIO ($)</label><input id="precio_unitario_input" type="number" name="precio_unitario" class="form-control" value="{{ form_data.precio_unitario }}" readonly></div><div class="col-md-4 mb-3"><label class="form-label">SUBTOTAL ($)</label><input id="subtotal_input" type="number" class="form-control" value="0" readonly></div><div class="col-md-4 mb-3"><label class="form-label">IVA 19% ($)</label><input id="iva_input" type="number" class="form-control" value="0" readonly></div></div>
+            <div class="row"><div class="col-md-6 mb-3"><label class="form-label">TOTAL ($)</label><input id="total_input" type="number" name="total" class="form-control" value="{{ form_data.total }}" readonly required></div><div class="col-md-6 mb-3"><label class="form-label">FECHA</label>
+                <input type="date" id="fecha_input" name="fecha" class="form-control" value="{{ form_data.fecha }}">
+            </div></div>
+            <div class="row"><div class="col-md-6 mb-3"><label class="form-label">ESTADO</label><select name="estado" class="form-select">{% for value,label in estados %}<option value="{{ value }}" {% if form_data.estado == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><div class="col-md-6 mb-3"></div></div>
+            <div class="mb-3"><label class="form-label">OBSERVACIONES</label><textarea name="observaciones" class="form-control" rows="3">{{ form_data.observaciones }}</textarea></div>
+            <div id="discountAlert" class="text-warning small mt-1 d-none">Descuentos mayores al 30% requieren aprobación del administrador.</div>
+            <div class="d-flex gap-2 justify-content-end"><a href="{% url 'listar_ventas' %}" class="btn btn-cancel"><i class="bi bi-x-circle"></i> CANCELAR</a><button type="submit" class="btn btn-submit"><i class="bi bi-save"></i> GUARDAR</button></div>
+        </form>
+    </div></div></div></div>
+</div>
+<script>
+    const itemSelect = document.getElementById('item_select');
+    const stockValue = document.getElementById('stock_value');
+    const priceValue = document.getElementById('price_value');
+    const cantidadInput = document.getElementById('cantidad_input');
+    const descuentoInput = document.getElementById('descuento_input');
+    const precioInput = document.getElementById('precio_unitario_input');
+    const subtotalInput = document.getElementById('subtotal_input');
+    const ivaInput = document.getElementById('iva_input');
+    const totalInput = document.getElementById('total_input');
+    const discountAlert = document.getElementById('discountAlert');
+    const fechaInput = document.getElementById('fecha_input');
+
+    function configurarRestriccionFecha() {
+        if (fechaInput) {
+            const hoy = new Date();
+            const yyyy = hoy.getFullYear();
+            let mm = hoy.getMonth() + 1; 
+            let dd = hoy.getDate();
+
+            if (mm < 10) mm = '0' + mm;
+            if (dd < 10) dd = '0' + dd;
+
+            const fechaHoyFormateada = `${yyyy}-${mm}-${dd}`;
+            
+            // Forzar el bloqueo visual en el calendario nativo
+            fechaInput.min = fechaHoyFormateada;
+            
+            if (!fechaInput.value) {
+                fechaInput.value = fechaHoyFormateada;
+            }
+
+            // Validar inmediatamente si se intenta cambiar manualmente o en navegadores antiguos
+            fechaInput.addEventListener('change', function() {
+                const fechaSeleccionada = this.value;
+                if (fechaSeleccionada && fechaSeleccionada < fechaHoyFormateada) {
+                    alert("¡Atención! No puedes seleccionar una fecha del pasado.");
+                    this.value = fechaHoyFormateada;
+                }
+            });
+        }
+    }
+
+    function limpiarNumero(val) {
+        if (!val) return 0;
+        let str = val.toString().replace(/,/g, '.');
+        let num = parseFloat(str);
+        return isNaN(num) ? 0 : num;
+    }
+
+    function actualizarTotales() {
+        const cantidad = limpiarNumero(cantidadInput.value);
+        const precio = limpiarNumero(precioInput.value);
+        const descuento = limpiarNumero(descuentoInput.value);
+        
+        const selected = itemSelect.selectedOptions[0];
+        const stock = selected ? limpiarNumero(selected.dataset.stock) : 99999; 
+
+        discountAlert.classList.toggle('d-none', descuento <= 30);
+
+        if (cantidad > stock && stock > 0) {
+            cantidadInput.setCustomValidity('La cantidad no puede superar el stock disponible.');
+        } else {
+            cantidadInput.setCustomValidity('');
+        }
+
+        // Modificado a pesos colombianos redondeados (sin decimales)
+        const subtotal = cantidad > 0 ? Math.round(cantidad * precio * (1 - descuento / 100)) : 0;
+        const iva = Math.round(subtotal * 0.19);
+        const total = subtotal + iva;
+
+        subtotalInput.value = subtotal;
+        ivaInput.value = iva;
+        totalInput.value = total;
+    }
+
+    function inicializarProducto() {
+        if(cantidadInput.value) cantidadInput.value = Math.round(limpiarNumero(cantidadInput.value));
+        if(descuentoInput.value) descuentoInput.value = limpiarNumero(descuentoInput.value);
+
+        const selected = itemSelect.selectedOptions[0];
+        if (!selected || !selected.value) {
+            stockValue.textContent = '-';
+            precioInput.value = '0';
+            priceValue.textContent = '0';
+            actualizarTotales();
+            return;
+        }
+        
+        const precioBase = Math.round(limpiarNumero(selected.dataset.precio));
+        stockValue.textContent = selected.dataset.stock;
+        priceValue.textContent = precioBase.toLocaleString('es-CO');
+        
+        if (!precioInput.value || limpiarNumero(precioInput.value) === 0) {
+            precioInput.value = precioBase;
+        }
+        actualizarTotales();
+    }
+
+    itemSelect?.addEventListener('change', () => {
+        const selected = itemSelect.selectedOptions[0];
+        if (selected && selected.value) {
+            precioInput.value = Math.round(limpiarNumero(selected.dataset.precio));
+        }
+        inicializarProducto();
+    });
+
+    cantidadInput?.addEventListener('input', actualizarTotales);
+    descuentoInput?.addEventListener('input', actualizarTotales);
+    
+    window.addEventListener('DOMContentLoaded', () => {
+        configurarRestriccionFecha();
+        inicializarProducto();
+    });
+</script>
+</body>
+</html>

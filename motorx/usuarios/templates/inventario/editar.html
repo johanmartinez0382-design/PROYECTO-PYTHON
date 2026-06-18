@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Inventario | MotorX Evolution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --racing-red: #dc2626; 
+            --racing-red-hover: #b91c1c;
+            --bg-light: #f1f5f9;
+            --panel-white: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .heading { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+
+        /* Navbar Clarificado */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid var(--racing-red);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: var(--text-dark) !important;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            font-style: italic;
+        }
+
+        /* Encabezado */
+        .heading-section {
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+        }
+
+        .heading-section h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+
+        /* Tarjeta de Formulario de Alto Rendimiento */
+        .form-card {
+            background: var(--panel-white);
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .card-header-racing {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            color: white;
+            padding: 20px 30px;
+            border-bottom: 4px solid var(--racing-red);
+        }
+
+        .card-header-racing h5 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Estilos de Control de Formulario */
+        .form-label {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.1rem;
+            color: #475569;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .form-control, .form-select {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: var(--text-dark);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-weight: 500;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: var(--panel-white);
+            border-color: var(--racing-red);
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+        }
+
+        /* Separadores de Módulo */
+        .section-divider {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.2rem;
+            color: #1f2937;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 4px;
+            margin-top: 25px;
+            margin-bottom: 20px;
+        }
+
+        /* Botonera de Acción */
+        .btn-action {
+            border-radius: 10px;
+            font-family: 'Bebas Neue', cursive;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            padding: 12px 25px;
+            transition: 0.3s;
+        }
+
+        .btn-submit {
+            background-color: var(--racing-red);
+            color: white;
+            border: none;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--racing-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.15);
+            color: white;
+        }
+
+        .btn-cancel-custom {
+            background-color: #64748b;
+            color: white;
+            border: none;
+        }
+
+        .btn-cancel-custom:hover {
+            background-color: #475569;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'dashboard' %}">
+            <i class="bi bi-speedometer2 text-danger"></i> MOTORX <span class="text-danger">EVOLUTION</span>
+        </a>
+        <div class="ms-auto">
+            <a href="{% url 'listar_inventario' %}" class="btn btn-outline-danger btn-sm heading italic px-3">
+                <i class="bi bi-arrow-left"></i> VOLVER
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="heading-section">
+        <h1 class="italic"><i class="bi bi-pencil-square text-danger"></i> MODIFICACIÓN DE SKU</h1>
+        <p class="text-muted text-uppercase small fw-bold">Actualiza las especificaciones técnicas y existencias del componente</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-dark border-start border-danger border-5 rounded-3 alert-dismissible fade show shadow-sm mb-4" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <div class="card form-card shadow-sm">
+                
+                <div class="card-header-racing">
+                    <h5 class="mb-0 text-uppercase"><i class="bi bi-sliders me-2"></i> Editor de Registro: {{ item.item }}</h5>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form method="POST" enctype="multipart/form-data" novalidate>{% csrf_token %}
+                        
+                        <div class="section-divider text-danger"><i class="bi bi-info-circle-fill me-1"></i> Datos Básicos de Catálogo</div>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Código SKU</label>
+                                <input type="text" name="sku" class="form-control text-uppercase" value="{{ form_data.sku|default:item.sku }}">
+                            </div>
+                            <div class="col-md-8 mb-3">
+                                <label class="form-label">Nombre del Producto / Repuesto</label>
+                                <input type="text" name="item" class="form-control" value="{{ form_data.item|default:item.item }}" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Categoría Logística</label>
+                                <select name="categoria" class="form-select">
+                                    <option value="">-- SELECCIONE CATEGORÍA --</option>
+                                    {% for value, label in categorias %}
+                                        <option value="{{ value }}" {% if form_data.categoria|default:item.categoria == value %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Marca del Fabricante</label>
+                                <input type="text" name="marca" class="form-control" value="{{ form_data.marca|default:item.marca }}">
+                            </div>
+                        </div>
+
+                        <div class="section-divider text-danger"><i class="bi bi-cash-stack me-1"></i> Precios y Almacén</div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Costo Adquisición ($)</label>
+                                <input type="number" step="0.01" name="precio_costo" class="form-control" value="{{ form_data.precio_costo|default:item.precio_costo }}" min="0.01" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Precio de Venta Sugerido ($)</label>
+                                <input type="number" step="0.01" name="precio_venta" class="form-control" value="{{ form_data.precio_venta|default:item.precio_venta }}" min="0.01" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Cantidad Actual en Stock</label>
+                                <input type="number" name="cantidad" class="form-control" value="{{ form_data.cantidad|default:item.cantidad }}" min="0" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Umbral de Alerta (Stock Mínimo)</label>
+                                <input type="number" name="stock_minimo" class="form-control" value="{{ form_data.stock_minimo|default:item.stock_minimo }}" min="1">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ubicación / Sede Física</label>
+                                <input type="text" name="ubicacion" class="form-control" value="{{ form_data.ubicacion|default:item.ubicacion }}" placeholder="Ej. Pasillo A - Estante 4">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Estado de Flujo</label>
+                                <select name="estado" class="form-select">
+                                    {% for value, label in estados %}
+                                        <option value="{{ value }}" {% if form_data.estado|default:item.estado == value %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="section-divider text-danger"><i class="bi bi-file-earmark-image me-1"></i> Archivos e Información Adicional</div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Actualizar Imagen del Producto</label>
+                            <input type="file" name="imagen" class="form-control" accept="image/png, image/jpeg">
+                            {% if item.imagen %}
+                                <div class="form-text text-muted mt-1"><i class="bi bi-paperclip"></i> Archivo actual: {{ item.imagen.name }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Notas Internas / Observaciones Mecánicas</label>
+                            <textarea name="notas" class="form-control" rows="3" placeholder="Ingresa datos como compatibilidad de chasis, lote, etc...">{{ form_data.notas|default:item.notas }}</textarea>
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-end border-top pt-4">
+                            <a href="{% url 'listar_inventario' %}" class="btn btn-cancel-custom btn-action">
+                                <i class="bi bi-x-circle me-1"></i> CANCELAR
+                            </a>
+                            <button type="submit" class="btn btn-submit btn-action shadow-sm">
+                                <i class="bi bi-save me-1"></i> GUARDAR CAMBIOS
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

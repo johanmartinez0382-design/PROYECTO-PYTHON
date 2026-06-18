@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Mantenimiento | MotorX Evolution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --racing-red: #dc2626; 
+            --racing-red-hover: #b91c1c;
+            --bg-light: #f1f5f9;
+            --panel-white: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .heading { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+
+        /* Navbar Premium Clarificado */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid var(--racing-red);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: var(--text-dark) !important;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            font-style: italic;
+        }
+
+        /* Encabezado de la Sección */
+        .heading-section {
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+        }
+
+        .heading-section h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+
+        /* Form Card Estilo Rendimiento */
+        .form-card {
+            background: var(--panel-white);
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            border-top: 5px solid var(--racing-red);
+        }
+
+        .form-section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.4rem;
+            color: #1f2937;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 8px;
+            margin-top: 25px;
+            margin-bottom: 20px;
+        }
+
+        .form-card .form-label {
+            font-weight: 700;
+            color: #475569;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        /* Inputs Estilizados */
+        .form-control, .form-select {
+            background-color: #f3f4f6;
+            border: none;
+            color: var(--text-dark);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: var(--panel-white);
+            border: 2px solid var(--racing-red);
+            color: var(--text-dark);
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.15);
+        }
+
+        /* Info Badges */
+        .info-badge {
+            display: inline-block;
+            background-color: rgba(31, 41, 55, 0.08);
+            color: #1f2937;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        /* Botones de Acción */
+        .btn-action {
+            border-radius: 10px;
+            font-family: 'Bebas Neue', cursive;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            padding: 12px 30px;
+            transition: 0.3s;
+        }
+
+        .btn-submit {
+            background-color: var(--racing-red);
+            color: white;
+            border: none;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--racing-red-hover);
+            transform: translateY(-2px);
+            color: white;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.2);
+        }
+
+        .btn-cancel {
+            background-color: #e5e7eb;
+            color: #4b5563;
+            border: none;
+        }
+
+        .btn-cancel:hover {
+            background-color: #d1d5db;
+            color: #1f2937;
+        }
+
+        .alert-white {
+            background: var(--panel-white);
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'dashboard' %}">
+            <i class="bi bi-speedometer2 text-danger"></i> MOTORX <span class="text-danger">EVOLUTION</span>
+        </a>
+        <div class="ms-auto">
+            <a href="{% url 'listar_mantenimientos' %}" class="btn btn-outline-danger btn-sm heading italic px-3">
+                <i class="bi bi-arrow-left"></i> VOLVER
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="heading-section">
+        <h1 class="italic"><i class="bi bi-pencil-square text-danger"></i> EDITAR MANTENIMIENTO</h1>
+        <p class="text-muted text-uppercase small fw-bold">Actualización de parámetros y diagnóstico en pista</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-white border-start border-danger border-5 rounded-3 shadow-sm mb-4" role="alert">
+                <i class="bi bi-terminal-fill me-2 text-danger"></i> {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row">
+        <div class="col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+            <div class="card form-card shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    
+                    <div class="info-badge">
+                        <i class="bi bi-fingerprint text-danger"></i> ORDEN #{{ mantenimiento.id_mantenimiento }} | 
+                        <i class="bi bi-clock me-1 ms-2"></i> {{ mantenimiento.fecha_creacion|date:"d/m/Y H:i" }}
+                    </div>
+
+                    <form method="POST" enctype="multipart/form-data" novalidate>
+                        {% csrf_token %}
+
+                        <div class="form-section-title">
+                            <i class="bi bi-info-circle-fill text-danger me-1"></i> INFORMACIÓN GENERAL
+                        </div>
+
+                        <div class="row text-dark">
+                            <div class="col-md-6 mb-3">
+                                <label for="moto_id" class="form-label">MOTO <span class="text-danger">*</span></label>
+                                <select name="moto_id" id="moto_id" class="form-select" required>
+                                    <option value="">-- Seleccionar Moto --</option>
+                                    {% for moto in motos %}
+                                        <option value="{{ moto.id_inventario }}" {% if mantenimiento.moto and mantenimiento.moto.id_inventario == moto.id_inventario %}selected{% endif %}>{{ moto.item }} (SKU: {{ moto.sku }})</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="tecnico" class="form-label">TÉCNICO ASIGNADO <span class="text-danger">*</span></label>
+                                <select name="tecnico" id="tecnico" class="form-select" required>
+                                    <option value="">-- Seleccionar Técnico --</option>
+                                    {% for tecnico in tecnicos %}
+                                        <option value="{{ tecnico.username }}" {% if mantenimiento.tecnico == tecnico.username %}selected{% endif %}>{{ tecnico.username }} ({{ tecnico.rol }})</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tipo_mantenimiento" class="form-label">TIPO DE SOLICITUD <span class="text-danger">*</span></label>
+                            <select name="tipo_mantenimiento" id="tipo_mantenimiento" class="form-select" required>
+                                {% for value, label in tipos %}
+                                    <option value="{{ value }}" {% if mantenimiento.tipo_mantenimiento == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label">DIAGNÓSTICO INICIAL / DESCRIPCIÓN <span class="text-danger">*</span></label>
+                            <textarea name="descripcion" id="descripcion" class="form-control" rows="4" required>{{ mantenimiento.descripcion }}</textarea>
+                        </div>
+
+                        <div class="form-section-title">
+                            <i class="bi bi-calendar-event-fill text-danger me-1"></i> TIEMPOS DE BOX
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="fecha_inicio" class="form-label">FECHA ENTRADA <span class="text-danger">*</span></label>
+                                <input type="date" name="fecha_inicio" id="fecha_inicio" class="form-control" value="{{ mantenimiento.fecha_inicio|date:'Y-m-d' }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="fecha_fin" class="form-label">FECHA SALIDA (EFECTIVA)</label>
+                                <input type="date" name="fecha_fin" id="fecha_fin" class="form-control" value="{{ fecha_fin|date:'Y-m-d' }}">
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">
+                            <i class="bi bi-sliders text-danger me-1"></i> PARÁMETROS METROLÓGICOS Y COSTOS
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="responsable" class="form-label">PILOTO RESPONSABLE <span class="text-danger">*</span></label>
+                            <input type="text" name="responsable" id="responsable" class="form-control" value="{{ mantenimiento.responsable }}" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="fecha_entrega_estimada" class="form-label">ENTREGA ESTIMADA</label>
+                                <input type="date" name="fecha_entrega_estimada" id="fecha_entrega_estimada" class="form-control" value="{{ mantenimiento.fecha_entrega_estimada|date:'Y-m-d' }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="kilometraje_actual" class="form-label">KILOMETRAJE RADAR (KM)</label>
+                                <input type="number" name="kilometraje_actual" id="kilometraje_actual" class="form-control" value="{{ mantenimiento.kilometraje_actual }}" min="0">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="costo_estimado" class="form-label">PRESUPUESTO ESTIMADO ($)</label>
+                                <input type="number" name="costo_estimado" id="costo_estimado" class="form-control" step="0.01" value="{{ mantenimiento.costo_estimado }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="costo" class="form-label">COSTO OPERATIVO REAL ($)</label>
+                                <input type="number" name="costo" id="costo" class="form-control" step="0.01" value="{{ mantenimiento.costo }}">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="estado" class="form-label">ESTADO DE LA ORDEN <span class="text-danger">*</span></label>
+                                <select name="estado" id="estado" class="form-select" required>
+                                    {% for value, label in estados %}
+                                        <option value="{{ value }}" {% if mantenimiento.estado == value %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="repuestos_faltantes" class="form-label">SUMINISTROS / REPUESTOS FALTANTES</label>
+                                <input type="text" name="repuestos_faltantes" id="repuestos_faltantes" class="form-control" value="{{ mantenimiento.repuestos_faltantes }}" placeholder="Ej: Kit de arrastre, pastillas brembo...">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="fotos" class="form-label">EVIDENCIA FOTOGRÁFICA (BOXES)</label>
+                            <input type="file" name="fotos" id="fotos" class="form-control" accept="image/jpeg,image/png" multiple>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="observaciones" class="form-label">OBSERVACIONES TÉCNICAS ADICIONALES</label>
+                            <textarea name="observaciones" id="observaciones" class="form-control" rows="3">{{ mantenimiento.observaciones }}</textarea>
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-end border-top pt-4 mt-4">
+                            <a href="{% url 'listar_mantenimientos' %}" class="btn btn-cancel btn-action">
+                                <i class="bi bi-x-circle me-1"></i> CANCELAR
+                            </a>
+                            <button type="submit" class="btn btn-submit btn-action">
+                                <i class="bi bi-check-circle me-1"></i> ACTUALIZAR ORDEN
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

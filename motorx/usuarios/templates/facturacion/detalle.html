@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Factura | MotorX Evolution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { background: #0f172a; color: white; font-family: 'Montserrat', sans-serif; min-height: 100vh; }
+        .navbar { background-color: #0a0a0a !important; border-bottom: 3px solid #e11d48; }
+        .detail-card { background: white; color: #0a0a0a; border-radius: 0; border: none; }
+        .btn-racing { background-color: #e11d48; color: white; border-radius: 0; }
+        .btn-racing:hover { background-color: #be123c; }
+        .section-title { border-bottom: 2px solid #e11d48; padding-bottom: 10px; margin-top: 20px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 text-danger"></i> MOTORX EVOLUTION</a>
+        <div class="ms-auto"><a href="{% url 'listar_facturas' %}" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> VOLVER</a></div>
+    </div>
+</nav>
+<div class="container my-5">
+    <div class="card detail-card shadow mx-auto" style="max-width: 900px;">
+        <div class="card-body p-5">
+            <div class="d-flex justify-content-between align-items-start mb-4">
+                <div>
+                    <h2>Factura {{ factura.numero_factura }}</h2>
+                    <p class="text-muted">Emitida el {{ factura.fecha|date:'d/m/Y' }}</p>
+                </div>
+                <div class="text-end">
+                    <span class="badge bg-danger">{{ factura.get_estado_pago_display }}</span>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <strong>Cliente</strong>
+                    <p>{{ factura.cliente }}</p>
+                </div>
+                <div class="col-md-4">
+                    <strong>Método de pago</strong>
+                    <p>{{ factura.get_metodo_pago_display }}</p>
+                </div>
+                <div class="col-md-4">
+                    <strong>Total</strong>
+                    <p>${{ factura.total|floatformat:2 }}</p>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <strong>Valor recibido</strong>
+                    <p>${{ factura.valor_recibido|floatformat:2 }}</p>
+                </div>
+                <div class="col-md-4">
+                    <strong>Cambio</strong>
+                    <p>${{ factura.cambio|floatformat:2 }}</p>
+                </div>
+                <div class="col-md-4">
+                    <strong>Descuento</strong>
+                    <p>{{ factura.descuento|floatformat:2 }}%</p>
+                </div>
+            </div>
+            {% if factura.ultimos4 %}
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <strong>Últimos 4 (Tarjeta)</strong>
+                    <p>{{ factura.ultimos4 }}</p>
+                </div>
+                <div class="col-md-4">
+                    <strong>Número aprobación</strong>
+                    <p>{{ factura.numero_aprobacion|default:'-' }}</p>
+                </div>
+            </div>
+            {% endif %}
+            {% if factura.metodo_pago == 'Crédito' %}
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <strong>Plazo</strong>
+                    <p>{{ factura.plazo_meses }} meses</p>
+                </div>
+                <div class="col-md-4">
+                    <strong>Tasa de interés</strong>
+                    <p>{{ factura.tasa_interes|floatformat:2 }}%</p>
+                </div>
+            </div>
+            <div class="mb-4">
+                <strong>Amortización</strong>
+                <p>{{ factura.amortizacion|default:'No disponible' }}</p>
+            </div>
+            {% endif %}
+
+            <div class="section-title">Notas</div>
+            <div class="mb-4">
+                <p>{{ factura.justificacion_descuento|default:'Sin justificación adicional.' }}</p>
+            </div>
+
+            {% if factura.venta %}
+            <div class="section-title">Venta relacionada</div>
+            <div class="row">
+                <div class="col-md-4"><strong>ID de Venta</strong><p>{{ factura.venta.id_venta }}</p></div>
+                <div class="col-md-4"><strong>Producto</strong><p>{{ factura.venta.producto }}</p></div>
+                <div class="col-md-4"><strong>Cantidad</strong><p>{{ factura.venta.cantidad }}</p></div>
+            </div>
+            {% endif %}
+
+            <div class="mt-4 text-end">
+                <a href="{% url 'listar_facturas' %}" class="btn btn-outline-dark">Cerrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
